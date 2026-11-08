@@ -1,173 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Discover Market Harborough: places to visit, local shopping, food and fun facts about this historic Leicestershire market town.">
-<title>Discover Market Harborough</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Discover Market Harborough: your hub for local places to visit, shops, cafés, restaurants, schools and town facts.">
+<title>Discover Market Harborough | Explore the Town</title>
 <style>
-:root{--navy:#142b43;--blue:#244d68;--cream:#fbf7ef;--gold:#d5a64b;--ink:#24313c;--muted:#64717c;--white:#fff;--line:#e7e0d4;--green:#426b58}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-a{color:inherit}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.75rem;z-index:9}
+:root{--navy:#142b43;--blue:#244d68;--cream:#fbf7ef;--gold:#d5a64b;--ink:#24313c;--muted:#64717c;--line:#e7e0d4;--green:#426b58}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}a{color:var(--blue)}
 header{background:var(--navy);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #0b1d2a20}
-.nav{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.4rem}
-.brand{font-weight:800;letter-spacing:.2px;text-decoration:none;font-size:1.12rem;display:flex;align-items:center;gap:.65rem}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--navy);font-weight:900}
-nav{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}nav a{text-decoration:none;font-size:.93rem;color:#f6f1e8}nav a:hover,nav a:focus{color:#f3cc75}
-.menu-toggle{display:none;background:transparent;color:#fff;border:1px solid #ffffff60;border-radius:8px;padding:.45rem .7rem;font-size:1rem}
-.hero{min-height:500px;display:grid;align-items:center;background:linear-gradient(90deg,rgba(12,31,48,.91),rgba(12,31,48,.56) 55%,rgba(12,31,48,.18)),url('https://upload.wikimedia.org/wikipedia/commons/b/b6/Former_Grammar_School_in_Church_Square_Market_Harborough_-_geograph.org.uk_-_3064104.jpg') center/cover;color:white}
-.hero-inner{max-width:1160px;width:100%;margin:auto;padding:5rem 1.4rem}
-.eyebrow{text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:.78rem;color:#f3cc75}
-h1{font-size:clamp(2.5rem,6vw,4.9rem);line-height:1.04;max-width:720px;margin:.8rem 0 1rem;letter-spacing:-1.8px}
-.hero p{font-size:1.13rem;max-width:570px;color:#f2f3f2}
-.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
-.btn{display:inline-block;padding:.85rem 1.15rem;border-radius:8px;text-decoration:none;font-weight:700;border:1px solid transparent;cursor:pointer;font-size:.95rem}
-.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#e7bd69}.btn-outline{border-color:#ffffffb8;color:white}.btn-outline:hover{background:#ffffff1c}
-.wrap{max-width:1160px;margin:auto;padding:4.5rem 1.4rem}.section-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.7rem}
-.section-head h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.15;margin:0;color:var(--navy);letter-spacing:-.7px}
-.section-head p{max-width:550px;color:var(--muted);margin:.5rem 0 0}
-.pill{display:inline-block;color:var(--green);background:#e8eee7;border-radius:999px;padding:.3rem .7rem;font-size:.78rem;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 20px #142b4308;display:flex;flex-direction:column}
-.card img{display:block;width:100%;height:205px;object-fit:cover;background:#e6e0d6}
-.card-content{padding:1.2rem;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.card h3{color:var(--navy);font-size:1.22rem;line-height:1.25;margin:.7rem 0 .45rem}
-.card p{color:var(--muted);margin:0 0 1rem;font-size:.95rem}
-.card a{margin-top:auto;color:var(--blue);font-weight:700;text-decoration:none}.card a:hover{text-decoration:underline}
-.soft{background:#f0eadf}
-.searchbar{display:flex;gap:.7rem;max-width:620px;margin:1.4rem 0 1.8rem}
-.searchbar input{width:100%;padding:.85rem 1rem;border:1px solid #d6cdbf;border-radius:8px;font:inherit;background:white}
-.searchbar button{border:0;border-radius:8px;background:var(--navy);color:white;font-weight:700;padding:.8rem 1rem;cursor:pointer}
-.fact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.fact{padding:1.3rem;border-radius:13px;background:white;border:1px solid var(--line)}
-.fact .number{font-size:1.5rem}.fact h3{margin:.45rem 0;color:var(--navy)}.fact p{margin:0;color:var(--muted);font-size:.95rem}
-.callout{background:var(--navy);color:white;border-radius:18px;padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
-.callout h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;margin:0 0 .5rem}.callout p{margin:0;color:#e1e8ed;max-width:600px}
-footer{background:#0d2032;color:#e9edf0;padding:2rem 1.4rem}
-.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-footer p{margin:.25rem 0;color:#c3cdd5;font-size:.9rem}footer a{color:#f3cc75}
-.note{font-size:.85rem;color:var(--muted);margin-top:1.2rem}
-.empty{display:none;padding:1.3rem;background:#fff;border-radius:10px;color:var(--muted)}
-@media(max-width:800px){.cards,.fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:440px}.nav{flex-wrap:wrap}.menu-toggle{display:block}nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:.5rem 0}nav.open{display:flex}}
-@media(max-width:540px){.cards,.fact-grid{grid-template-columns:1fr}.wrap{padding:3.2rem 1rem}.hero-inner{padding:4rem 1rem}.section-head{align-items:flex-start;flex-direction:column}.searchbar{flex-direction:column}.callout{align-items:flex-start;flex-direction:column}.nav{padding:.8rem 1rem}}
-
-.school-intro{background:#fff;border:1px solid var(--line);border-radius:15px;padding:1.4rem;margin-bottom:1.5rem}
-.school-intro p{margin:.35rem 0;color:var(--muted)}
-.school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.school-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.25rem;display:flex;flex-direction:column}
-.school-card h3{margin:.35rem 0;color:var(--navy);font-size:1.15rem}
-.school-card p{margin:.35rem 0 .8rem;color:var(--muted);font-size:.94rem}
-.school-card .school-type{font-size:.78rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px}
-.school-links{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
-.school-links a{color:var(--blue);font-weight:700;font-size:.9rem;text-decoration:none}
-.school-links a:hover{text-decoration:underline}
-.school-note{font-size:.88rem;color:var(--muted);margin-top:1rem}
-@media(max-width:540px){.school-grid{grid-template-columns:1fr}}
+.nav{max-width:1160px;margin:auto;padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;color:white;display:flex;align-items:center;gap:.65rem}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:900}
+nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:.93rem}nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(90deg,rgba(12,31,48,.92),rgba(12,31,48,.58)),url('https://upload.wikimedia.org/wikipedia/commons/b/b6/Former_Grammar_School_in_Church_Square_Market_Harborough_-_geograph.org.uk_-_3064104.jpg') center/cover;color:white}
+.hero-inner{max-width:1160px;margin:auto;padding:5rem 1.4rem}.eyebrow{color:#f3cc75;text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:800}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.05;max-width:760px;margin:.7rem 0 1rem;letter-spacing:-1.5px}.hero p{max-width:650px;font-size:1.12rem;color:#f2f3f2}
+.wrap{max-width:1160px;margin:auto;padding:3.6rem 1.4rem}.intro h2{color:var(--navy);font-size:2rem;margin:0 0 .4rem}.intro p{color:var(--muted);max-width:720px;margin:.3rem 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.8rem}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:1.4rem;box-shadow:0 5px 20px #142b4308;display:flex;flex-direction:column;min-height:210px}
+.card .icon{font-size:1.8rem}.card h3{color:var(--navy);font-size:1.25rem;margin:.55rem 0 .35rem}.card p{color:var(--muted);margin:0 0 1rem;font-size:.96rem}.card a{margin-top:auto;text-decoration:none;font-weight:700;color:var(--blue)}.card a:hover{text-decoration:underline}
+.callout{background:var(--navy);color:white;border-radius:16px;padding:1.7rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.callout h2{margin:0 0 .35rem}.callout p{margin:0;color:#e1e8ed}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:.75rem 1rem;border-radius:8px;text-decoration:none;font-weight:700}
+footer{background:#0d2032;color:#e9edf0;padding:1.5rem 1.4rem}.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}footer p{margin:.2rem 0;color:#c3cdd5;font-size:.88rem}footer a{color:#f3cc75}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}.hero-inner{padding:4rem 1rem}.wrap{padding:2.8rem 1rem}.nav{padding:.8rem 1rem}.callout{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header>
-  <div class="nav">
-    <a class="brand" href="#home" aria-label="Discover Market Harborough home"><span class="brand-mark">MH</span><span>Discover Market Harborough</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu ☰</button>
-    <nav id="siteNav" aria-label="Main navigation">
-      <a href="#places">Places to visit</a><a href="#local">Shops &amp; food</a><a href="#schools">Schools</a><a href="#facts">Fun facts</a>
-    </nav>
-  </div>
-</header>
-<main id="main">
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow">A little town with lots to discover</div>
-    <h1>Find your favourite side of Market Harborough.</h1>
-    <p>Explore local landmarks, enjoy independent shops and cafés, and uncover the stories that make this Leicestershire market town special.</p>
-    <div class="actions"><a class="btn btn-gold" href="#places">Explore the town ↓</a><a class="btn btn-outline" href="#schools">Discover local schools</a><a class="btn btn-outline" href="#facts">Discover fun facts</a></div>
-  </div>
+<header><div class="nav">
+<a class="brand" href="index.html"><span class="brand-mark">MH</span><span>Discover Market Harborough</span></a>
+<nav aria-label="Main navigation"><a href="places.html">Places</a><a href="shops.html">Shops</a><a href="cafes.html">Cafés</a><a href="restaurants.html">Food</a><a href="schools.html">Schools</a><a href="fun-facts.html">Fun facts</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Your guide to our town</div><h1>Discover Market Harborough.</h1><p>Welcome to your starting point for exploring Market Harborough. Choose a topic below to open its own guide. We’ll keep adding more pages and useful details as the website grows.</p></div></section>
+<section class="wrap intro">
+<h2>Explore the town</h2><p>This homepage is the hub. Each topic has its own page, with links to useful information and other parts of the website.</p>
+<div class="cards">
+<article class="card"><div class="icon">📍</div><h3>Places to visit</h3><p>Explore local landmarks, green spaces and places to discover around town.</p><a href="places.html">Open places to visit →</a></article>
+<article class="card"><div class="icon">🛍️</div><h3>Shops</h3><p>Browse ideas for independent shops, gifts, clothing, books and more.</p><a href="shops.html">Explore shops →</a></article>
+<article class="card"><div class="icon">☕</div><h3>Cafés &amp; coffee</h3><p>Find ideas for hot drinks, breakfast, cakes and a relaxing break.</p><a href="cafes.html">Explore cafés →</a></article>
+<article class="card"><div class="icon">🍽️</div><h3>Restaurants &amp; food</h3><p>Find starting points for lunch, dinner and places to eat with family or friends.</p><a href="restaurants.html">Explore places to eat →</a></article>
+<article class="card"><div class="icon">🎓</div><h3>Schools</h3><p>Read a friendly guide to local primary and secondary schools and inspection information.</p><a href="schools.html">Explore local schools →</a></article>
+<article class="card"><div class="icon">💡</div><h3>Fun facts</h3><p>Discover interesting facts about the town, its history and familiar landmarks.</p><a href="fun-facts.html">Read fun facts →</a></article>
+</div>
 </section>
- 
-<section class="wrap" style="padding-top:1.6rem;padding-bottom:1.6rem">
-  <a href="#schools" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:#e8eee7;border:2px solid #cbd9ca;border-radius:16px;padding:1.35rem 1.5rem;text-decoration:none;color:var(--navy)">
-    <div><span class="pill">NEW GUIDE</span><h2 style="margin:.45rem 0 .2rem;font-size:1.55rem">Looking for schools in Market Harborough?</h2><p style="margin:0;color:var(--muted)">Explore local primary and secondary schools, inspection reports and helpful tips for families.</p></div>
-    <span class="btn btn-gold">Explore the schools page →</span>
-  </a>
-</section>
-
-<section class="wrap" id="places">
-  <div class="section-head"><div><span class="pill">Make a day of it</span><h2 style="margin-top:.7rem">Places to visit</h2><p>From peaceful green spaces to historic buildings, add a few local favourites to your list.</p></div></div>
-  <div class="cards">
-    <article class="card"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/48/In_Welland_Park%2C_Market_Harborough_-_geograph.org.uk_-_2557837.jpg" alt="Welland Park in Market Harborough"><div class="card-content"><span class="pill">Outdoors</span><h3>Welland Park</h3><p>A lovely green space for a stroll, a picnic, or a relaxed break outdoors.</p><a href="https://www.harborough.gov.uk/" target="_blank" rel="noopener noreferrer">Explore council information ↗</a></div></article>
-    <article class="card"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Former_Grammar_School_in_Church_Square_Market_Harborough_-_geograph.org.uk_-_3064104.jpg" alt="The Old Grammar School in Church Square, Market Harborough"><div class="card-content"><span class="pill">Local history</span><h3>The Old Grammar School</h3><p>Look out for one of Market Harborough’s best-known historic buildings, with its distinctive raised timber structure.</p><a href="https://www.harboroughmuseum.org.uk/" target="_blank" rel="noopener noreferrer">Explore local heritage ↗</a></div></article>
-    <article class="card"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b6/High_Street%2C_Market_Harborough_-_geograph.org.uk_-_5104671.jpg" alt="High Street in Market Harborough"><div class="card-content"><span class="pill">Town centre</span><h3>The town centre</h3><p>Wander the streets, browse shop windows, and take time to discover the town’s character.</p><a href="https://www.harborough.gov.uk/" target="_blank" rel="noopener noreferrer">Plan your visit ↗</a></div></article>
-  </div>
-</section>
-<section class="soft" id="local">
-  <div class="wrap">
-    <div class="section-head"><div><span class="pill">Shop local</span><h2 style="margin-top:.7rem">Shops, cafés &amp; places to eat</h2><p>Use this quick finder to explore ideas for your next trip. Search by the kind of place you have in mind.</p></div></div>
-    <div class="searchbar"><input id="placeSearch" type="search" placeholder="Try “coffee”, “shopping” or “lunch”…" aria-label="Search local ideas"><button id="searchButton" type="button">Search</button></div>
-    <div class="cards" id="localCards">
-      <article class="card searchable" data-terms="shopping independent shops gifts fashion books"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Emerson_and_Wests_of_Market_Harborough_-_geograph.org.uk_-_6296505.jpg" alt="Emerson and Wests shop in Market Harborough"><div class="card-content"><span class="pill">Browse</span><h3>Independent shops</h3><p>Look for gifts, clothing, books and interesting finds around the town centre.</p><a href="https://www.google.com/maps/search/shops+in+Market+Harborough/" target="_blank" rel="noopener noreferrer">Find shops on a map ↗</a></div></article>
-      <article class="card searchable" data-terms="coffee cafe tea cake breakfast hot drinks"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b6/High_Street%2C_Market_Harborough_-_geograph.org.uk_-_5104671.jpg" alt="High Street in Market Harborough"><div class="card-content"><span class="pill">Take a break</span><h3>Cafés &amp; coffee</h3><p>Pause for a hot drink, a sweet treat or a catch-up in a local café.</p><a href="https://www.google.com/maps/search/cafes+in+Market+Harborough/" target="_blank" rel="noopener noreferrer">Find cafés on a map ↗</a></div></article>
-      <article class="card searchable" data-terms="restaurants food lunch dinner meal family dining"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/b/b6/High_Street%2C_Market_Harborough_-_geograph.org.uk_-_5104671.jpg" alt="High Street in Market Harborough"><div class="card-content"><span class="pill">Something tasty</span><h3>Restaurants &amp; lunch</h3><p>Find a spot for lunch, dinner or a meal with family and friends.</p><a href="https://www.google.com/maps/search/restaurants+in+Market+Harborough/" target="_blank" rel="noopener noreferrer">Find places to eat ↗</a></div></article>
-    </div>
-    <p class="empty" id="emptyMessage">No matches yet. Try “coffee”, “shopping” or “lunch”.</p>
-    <p class="note">These are discovery links, not endorsements. Check opening times, menus and accessibility before travelling.</p>
-  </div>
-</section>
-
-<section class="wrap" id="schools">
-  <div class="section-head"><div><span class="pill">Learning close to home</span><h2 style="margin-top:.7rem">Schools in and around Market Harborough</h2><p>A friendly guide to local schools, what inspection reports say, and where families can find out more.</p></div></div>
-  <div class="school-intro">
-    <h3 style="margin:.1rem 0;color:var(--navy)">So, which school is the best?</h3>
-    <p>There isn't one school that is best for everyone. Children enjoy different things and need different kinds of support. A good school match is one where a pupil feels safe, included, encouraged and excited to learn.</p>
-    <p><strong>About happiness:</strong> inspection reports can share what pupils told inspectors, but they are not a town-wide happiness survey. We can't fairly name one school as having the happiest pupils.</p>
-    <p><strong>About learning:</strong> we look at what inspectors say about teaching, progress, curriculum and support. Ofsted changed its inspection approach in September 2024, so older overall grades should not be compared directly with newer reports.</p>
-  </div>
-  <h3 style="color:var(--navy);margin:1.6rem 0 .9rem">Primary schools</h3>
-  <div class="school-grid">
-    <article class="school-card"><span class="school-type">Primary · ages 4–11</span><h3>Meadowdale Primary School</h3><p>Its March 2024 Ofsted report said pupils feel happy, safe and well cared for, and that pupils, including disadvantaged pupils, achieve well. Inspectors described warm, nurturing relationships and focused learning.</p><div class="school-links"><a href="https://www.meadowdaleprimary.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://www.meadowdaleprimary.uk/_site/data/files/key-information/performance/2024%20Ofsted%20Report.pdf" target="_blank" rel="noopener noreferrer">Ofsted report ↗</a></div></article>
-    <article class="school-card"><span class="school-type">Primary · ages 4–11</span><h3>St Joseph’s Catholic Voluntary Academy</h3><p>The March 2025 Ofsted report describes a warm, welcoming learning community. It says pupils arrive happily, staff greet them cheerfully and the school has high expectations for learning and personal development.</p><div class="school-links"><a href="https://www.stjosephs.leics.sch.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://www.stjosephs.leics.sch.uk/our-school/inspections/" target="_blank" rel="noopener noreferrer">Inspection reports ↗</a></div></article>
-    <article class="school-card"><span class="school-type">Primary · ages 5–11</span><h3>Market Harborough Church of England Academy</h3><p>In January 2025, inspectors said the school had taken effective action to maintain its standards. Pupils told inspectors they feel happy and safe, and most achieve well, particularly in English and maths.</p><div class="school-links"><a href="https://www.marketharboroughacademy.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://www.marketharboroughacademy.uk/key-information/inspection-reports" target="_blank" rel="noopener noreferrer">Inspection reports ↗</a></div></article>
-    <article class="school-card"><span class="school-type">Primary · ages 2–11</span><h3>Farndon Fields Primary School</h3><p>Its May 2023 Ofsted report said pupils enjoy coming to school, feel safe and confident, and speak enthusiastically about lessons and teachers. Inspectors also noted pupils can turn to staff and wellbeing ambassadors for support.</p><div class="school-links"><a href="https://farndonfields.org/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://farndonfields.org/ofsted-report/" target="_blank" rel="noopener noreferrer">Ofsted report ↗</a></div></article>
-    <article class="school-card"><span class="school-type">Primary · ages 5–11</span><h3>Little Bowden School</h3><p>Its January 2025 Ofsted inspection judged quality of education, behaviour, personal development, leadership and early years as Good. The school is in the Little Bowden area of Market Harborough.</p><div class="school-links"><a href="https://www.littlebowden.leics.sch.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://reports.ofsted.gov.uk/provider/21/119936" target="_blank" rel="noopener noreferrer">Ofsted reports ↗</a></div></article>
-  </div>
-  <h3 style="color:var(--navy);margin:2rem 0 .9rem">Secondary schools</h3>
-  <div class="school-grid">
-    <article class="school-card"><span class="school-type">Secondary · ages 11–16</span><h3>Welland Park Academy</h3><p>Ofsted's school page lists the school's latest inspection in February 2025 and an overall outcome of Good. Families can read the report to explore the inspection findings in more detail.</p><div class="school-links"><a href="https://wellandparkacademy.co.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://reports.ofsted.gov.uk/provider/23/137170" target="_blank" rel="noopener noreferrer">Ofsted reports ↗</a></div></article>
-    <article class="school-card"><span class="school-type">Secondary & sixth form · ages 11–19</span><h3>Robert Smyth Academy</h3><p>Robert Smyth is a local secondary school with a sixth form. Ofsted's published provider page lists a Good outcome; check its latest report for the detailed findings and any updates.</p><div class="school-links"><a href="https://www.robertsmyth.tgacademy.org.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://reports.ofsted.gov.uk/provider/23/137161" target="_blank" rel="noopener noreferrer">Ofsted reports ↗</a></div></article>
-  </div>
-  <div class="school-intro" style="margin-top:1.5rem">
-    <h3 style="margin:.1rem 0;color:var(--navy)">How to find the right school</h3>
-    <p>When comparing schools, look at the subjects and activities you enjoy, how teachers help when learning feels tricky, pastoral care, clubs, SEND support, travel and admissions. If possible, visit an open day and ask what current pupils like about their school.</p>
-    <p class="school-note">This is an information guide, not a school ranking or an endorsement. Inspection findings are snapshots from particular dates; check each school's website and the official Ofsted page for the newest information.</p>
-  </div>
-</section>
-
-<section class="wrap" id="facts">
-  <div class="section-head"><div><span class="pill">A few local nuggets</span><h2 style="margin-top:.7rem">Fun facts about Market Harborough</h2><p>A little local knowledge makes exploring even more interesting.</p></div></div>
-  <div class="fact-grid">
-    <article class="fact"><div class="number">🏘️</div><h3>A market town</h3><p>Market Harborough is a historic market town in Leicestershire, in the East Midlands of England.</p></article>
-    <article class="fact"><div class="number">🏛️</div><h3>A timber-framed landmark</h3><p>The Old Grammar School is famous for its timber-framed upper storey raised on stone pillars.</p></article>
-    <article class="fact"><div class="number">🚆</div><h3>Connected by rail</h3><p>Market Harborough has a railway station, making it possible to visit by train as well as by road.</p></article>
-  </div>
-</section>
-<section class="wrap" style="padding-top:0">
-  <div class="callout"><div><h2>Your next little adventure starts here.</h2><p>Save a few places, check local details, and enjoy discovering Market Harborough at your own pace.</p></div><a class="btn btn-gold" href="https://www.google.com/maps/search/Market+Harborough/" target="_blank" rel="noopener noreferrer">Open town map ↗</a></div>
-</section>
+<section class="wrap" style="padding-top:0"><div class="callout"><div><h2>Plan a visit</h2><p>See Market Harborough on a map and start exploring.</p></div><a class="btn" href="https://www.google.com/maps/search/Market+Harborough/" target="_blank" rel="noopener noreferrer">Open town map ↗</a></div></section>
 </main>
-<footer><div class="footer-inner"><div><strong>Discover Market Harborough</strong><p>A community-style guide to exploring the town.</p></div><div><p><a href="#home">Back to top ↑</a></p><p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:In_Welland_Park,_Market_Harborough_-_geograph.org.uk_-_2557837.jpg" target="_blank" rel="noopener noreferrer">Welland Park — Tim Heaton</a>; <a href="https://commons.wikimedia.org/wiki/File:Former_Grammar_School_in_Church_Square_Market_Harborough_-_geograph.org.uk_-_3064104.jpg" target="_blank" rel="noopener noreferrer">Old Grammar School — Dave Spicer</a>; <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Market_Harborough_-_geograph.org.uk_-_5104671.jpg" target="_blank" rel="noopener noreferrer">High Street — David Martin</a>; <a href="https://commons.wikimedia.org/wiki/File:Emerson_and_Wests_of_Market_Harborough_-_geograph.org.uk_-_6296505.jpg" target="_blank" rel="noopener noreferrer">Emerson and Wests — David Howard</a>. Images used under CC BY-SA 2.0.</p></div></div></footer>
-<script>
-const menuToggle=document.getElementById('menuToggle');
-const siteNav=document.getElementById('siteNav');
-menuToggle.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
-siteNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}));
-const searchInput=document.getElementById('placeSearch');
-const searchButton=document.getElementById('searchButton');
-const cards=[...document.querySelectorAll('.searchable')];
-const emptyMessage=document.getElementById('emptyMessage');
-function filterCards(){const term=searchInput.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=!term||(card.dataset.terms+' '+card.innerText).toLowerCase().includes(term);card.style.display=match?'flex':'none';if(match)shown++;});emptyMessage.style.display=shown?'none':'block';}
-searchButton.addEventListener('click',filterCards);
-searchInput.addEventListener('input',filterCards);
-searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')filterCards();});
-</script>
-</body>
-</html>
+<footer><div class="footer-inner"><div><strong>Discover Market Harborough</strong><p>A friendly guide to exploring the town.</p></div><div><p>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Former_Grammar_School_in_Church_Square_Market_Harborough_-_geograph.org.uk_-_3064104.jpg" target="_blank" rel="noopener noreferrer">Old Grammar School — Dave Spicer</a>; <a href="https://commons.wikimedia.org/wiki/File:In_Welland_Park,_Market_Harborough_-_geograph.org.uk_-_2557837.jpg" target="_blank" rel="noopener noreferrer">Welland Park — Tim Heaton</a>. Images used under CC BY-SA 2.0.</p></div></div></footer>
+</body></html>
