@@ -49,6 +49,19 @@ footer p{margin:.25rem 0;color:#c3cdd5;font-size:.9rem}footer a{color:#f3cc75}
 .empty{display:none;padding:1.3rem;background:#fff;border-radius:10px;color:var(--muted)}
 @media(max-width:800px){.cards,.fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:440px}.nav{flex-wrap:wrap}.menu-toggle{display:block}nav{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:.5rem 0}nav.open{display:flex}}
 @media(max-width:540px){.cards,.fact-grid{grid-template-columns:1fr}.wrap{padding:3.2rem 1rem}.hero-inner{padding:4rem 1rem}.section-head{align-items:flex-start;flex-direction:column}.searchbar{flex-direction:column}.callout{align-items:flex-start;flex-direction:column}.nav{padding:.8rem 1rem}}
+
+.school-intro{background:#fff;border:1px solid var(--line);border-radius:15px;padding:1.4rem;margin-bottom:1.5rem}
+.school-intro p{margin:.35rem 0;color:var(--muted)}
+.school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.school-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.25rem;display:flex;flex-direction:column}
+.school-card h3{margin:.35rem 0;color:var(--navy);font-size:1.15rem}
+.school-card p{margin:.35rem 0 .8rem;color:var(--muted);font-size:.94rem}
+.school-card .school-type{font-size:.78rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px}
+.school-links{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.school-links a{color:var(--blue);font-weight:700;font-size:.9rem;text-decoration:none}
+.school-links a:hover{text-decoration:underline}
+.school-note{font-size:.88rem;color:var(--muted);margin-top:1rem}
+@media(max-width:540px){.school-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -58,7 +71,7 @@ footer p{margin:.25rem 0;color:#c3cdd5;font-size:.9rem}footer a{color:#f3cc75}
     <a class="brand" href="#home" aria-label="Discover Market Harborough home"><span class="brand-mark">MH</span><span>Discover Market Harborough</span></a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu ☰</button>
     <nav id="siteNav" aria-label="Main navigation">
-      <a href="#places">Places to visit</a><a href="#local">Shops &amp; food</a><a href="#facts">Fun facts</a>
+      <a href="#places">Places to visit</a><a href="#local">Shops &amp; food</a><a href="#schools">Schools</a><a href="#facts">Fun facts</a>
     </nav>
   </div>
 </header>
@@ -92,6 +105,35 @@ footer p{margin:.25rem 0;color:#c3cdd5;font-size:.9rem}footer a{color:#f3cc75}
     <p class="note">These are discovery links, not endorsements. Check opening times, menus and accessibility before travelling.</p>
   </div>
 </section>
+
+<section class="wrap" id="schools">
+  <div class="section-head"><div><span class="pill">Learning close to home</span><h2 style="margin-top:.7rem">Schools in and around Market Harborough</h2><p>A friendly guide to local schools, what inspection reports say, and where families can find out more.</p></div></div>
+  <div class="school-intro">
+    <h3 style="margin:.1rem 0;color:var(--navy)">So, which school is the best?</h3>
+    <p>There isn't one school that is best for everyone. Children enjoy different things and need different kinds of support. A good school match is one where a pupil feels safe, included, encouraged and excited to learn.</p>
+    <p><strong>About happiness:</strong> inspection reports can share what pupils told inspectors, but they are not a town-wide happiness survey. We can't fairly name one school as having the happiest pupils.</p>
+    <p><strong>About learning:</strong> we look at what inspectors say about teaching, progress, curriculum and support. Ofsted changed its inspection approach in September 2024, so older overall grades should not be compared directly with newer reports.</p>
+  </div>
+  <h3 style="color:var(--navy);margin:1.6rem 0 .9rem">Primary schools</h3>
+  <div class="school-grid">
+    <article class="school-card"><span class="school-type">Primary · ages 4–11</span><h3>Meadowdale Primary School</h3><p>Its March 2024 Ofsted report said pupils feel happy, safe and well cared for, and that pupils, including disadvantaged pupils, achieve well. Inspectors described warm, nurturing relationships and focused learning.</p><div class="school-links"><a href="https://www.meadowdaleprimary.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://www.meadowdaleprimary.uk/_site/data/files/key-information/performance/2024%20Ofsted%20Report.pdf" target="_blank" rel="noopener noreferrer">Ofsted report ↗</a></div></article>
+    <article class="school-card"><span class="school-type">Primary · ages 4–11</span><h3>St Joseph’s Catholic Voluntary Academy</h3><p>The March 2025 Ofsted report describes a warm, welcoming learning community. It says pupils arrive happily, staff greet them cheerfully and the school has high expectations for learning and personal development.</p><div class="school-links"><a href="https://www.stjosephs.leics.sch.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://www.stjosephs.leics.sch.uk/our-school/inspections/" target="_blank" rel="noopener noreferrer">Inspection reports ↗</a></div></article>
+    <article class="school-card"><span class="school-type">Primary · ages 5–11</span><h3>Market Harborough Church of England Academy</h3><p>In January 2025, inspectors said the school had taken effective action to maintain its standards. Pupils told inspectors they feel happy and safe, and most achieve well, particularly in English and maths.</p><div class="school-links"><a href="https://www.marketharboroughacademy.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://www.marketharboroughacademy.uk/key-information/inspection-reports" target="_blank" rel="noopener noreferrer">Inspection reports ↗</a></div></article>
+    <article class="school-card"><span class="school-type">Primary · ages 2–11</span><h3>Farndon Fields Primary School</h3><p>Its May 2023 Ofsted report said pupils enjoy coming to school, feel safe and confident, and speak enthusiastically about lessons and teachers. Inspectors also noted pupils can turn to staff and wellbeing ambassadors for support.</p><div class="school-links"><a href="https://farndonfields.org/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://farndonfields.org/ofsted-report/" target="_blank" rel="noopener noreferrer">Ofsted report ↗</a></div></article>
+    <article class="school-card"><span class="school-type">Primary · ages 5–11</span><h3>Little Bowden School</h3><p>Its January 2025 Ofsted inspection judged quality of education, behaviour, personal development, leadership and early years as Good. The school is in the Little Bowden area of Market Harborough.</p><div class="school-links"><a href="https://www.littlebowden.leics.sch.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://reports.ofsted.gov.uk/provider/21/119936" target="_blank" rel="noopener noreferrer">Ofsted reports ↗</a></div></article>
+  </div>
+  <h3 style="color:var(--navy);margin:2rem 0 .9rem">Secondary schools</h3>
+  <div class="school-grid">
+    <article class="school-card"><span class="school-type">Secondary · ages 11–16</span><h3>Welland Park Academy</h3><p>Ofsted's school page lists the school's latest inspection in February 2025 and an overall outcome of Good. Families can read the report to explore the inspection findings in more detail.</p><div class="school-links"><a href="https://wellandparkacademy.co.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://reports.ofsted.gov.uk/provider/23/137170" target="_blank" rel="noopener noreferrer">Ofsted reports ↗</a></div></article>
+    <article class="school-card"><span class="school-type">Secondary & sixth form · ages 11–19</span><h3>Robert Smyth Academy</h3><p>Robert Smyth is a local secondary school with a sixth form. Ofsted's published provider page lists a Good outcome; check its latest report for the detailed findings and any updates.</p><div class="school-links"><a href="https://www.robertsmyth.tgacademy.org.uk/" target="_blank" rel="noopener noreferrer">School website ↗</a><a href="https://reports.ofsted.gov.uk/provider/23/137161" target="_blank" rel="noopener noreferrer">Ofsted reports ↗</a></div></article>
+  </div>
+  <div class="school-intro" style="margin-top:1.5rem">
+    <h3 style="margin:.1rem 0;color:var(--navy)">How to find the right school</h3>
+    <p>When comparing schools, look at the subjects and activities you enjoy, how teachers help when learning feels tricky, pastoral care, clubs, SEND support, travel and admissions. If possible, visit an open day and ask what current pupils like about their school.</p>
+    <p class="school-note">This is an information guide, not a school ranking or an endorsement. Inspection findings are snapshots from particular dates; check each school's website and the official Ofsted page for the newest information.</p>
+  </div>
+</section>
+
 <section class="wrap" id="facts">
   <div class="section-head"><div><span class="pill">A few local nuggets</span><h2 style="margin-top:.7rem">Fun facts about Market Harborough</h2><p>A little local knowledge makes exploring even more interesting.</p></div></div>
   <div class="fact-grid">
